@@ -1,0 +1,73 @@
+<% layout("./layouts/boilermain" , {user: user}) -%>
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Add New Ayush Remedy</h3>
+                </div>
+                <div class="card-body">
+                    <form action="/ayushLibrary" method="POST">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="title" name="remedi[title]" placeholder="e.g., Tulsi Ginger Kadha" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="category" name="remedi[category]" placeholder="e.g., Cold & Cough, Immunity & Healing, Digestion" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Image URL <span class="text-danger">*</span></label>
+                            <input type="url" class="form-control" id="image" name="remedi[image]" placeholder="https://example.com/image.jpg" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="description" name="remedi[description]" rows="3" placeholder="Brief description of the remedy" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="benefits" class="form-label">Benefits <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="benefits" name="remedi[benefits]" rows="4" placeholder="Enter each benefit on a new line or separated by commas" required></textarea>
+                            <small class="form-text text-muted">Example: Boosts immunity, Relieves sore throat, Reduces cough</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ingredients" class="form-label">Ingredients <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="ingredients" name="remedi[ingredients]" rows="4" placeholder="Enter each ingredient on a new line or separated by commas" required></textarea>
+                            <small class="form-text text-muted">Example: 5-6 Tulsi leaves, 1 inch Ginger piece, 1 tsp Honey</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="preparation" class="form-label">Preparation Method <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="preparation" name="remedi[preparation]" rows="4" placeholder="Step-by-step preparation instructions" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="usage" class="form-label">Usage Instructions <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="usage" name="remedi[usage]" rows="2" placeholder="How and when to use this remedy" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="precautions" class="form-label">Precautions <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="precautions" name="remedi[precautions]" rows="3" placeholder="Important warnings and precautions" required></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/ayushLibrary" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Add Remedy
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

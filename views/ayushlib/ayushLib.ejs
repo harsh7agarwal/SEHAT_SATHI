@@ -1,0 +1,52 @@
+<% layout("./layouts/boilermain" , {user: user}) -%>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Ayush Library</h2>
+        <a href="/ayushLibrary/add" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Add New Remedy
+        </a>
+    </div>
+
+    <div class="row">
+        <% sampledata.forEach(item => { %>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+
+                    <img src="<%= item.image %>" class="card-img-top" alt="<%= item.title %>">
+
+                    <div class="card-body">
+                        <h4 class="card-title"><%= item.title %></h4>
+                        <p class="text-success"><%= item.category %></p>
+                        <p><%= item.description %></p>
+
+                        <h6>Benefits:</h6>
+                        <ul>
+                            <% item.benefits.forEach(benefit => { %>
+                                <li><%= benefit %></li>
+                            <% }) %>
+                        </ul>
+
+                        <h6>Ingredients:</h6>
+                        <ul>
+                            <% item.ingredients.forEach(ing => { %>
+                                <li><%= ing %></li>
+                            <% }) %>
+                        </ul>
+
+                        <h6>Preparation:</h6>
+                        <p><%= item.preparation %></p>
+
+                        <h6>Usage:</h6>
+                        <p><%= item.usage %></p>
+
+                        <h6>Precautions:</h6>
+                        <p><%= item.precautions %></p>
+                    </div>
+
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+

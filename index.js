@@ -7,7 +7,10 @@ const ejsMate = require("ejs-mate");
 const bodyParser = require("body-parser");
 const bcrypt = require("bcryptjs");
 const User = require("./models/user.js");
+const AyushData = require("./models/ayushData.js");
 const session = require("express-session");
+const sampledata = require("./init/ayushData");
+const user = require("./models/user.js");
 
 
 main().then(() => {console.log("connection successful")})
@@ -21,7 +24,6 @@ async function main() {
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({extended: true}));
-app.use(express.json());
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -33,6 +35,11 @@ app.use(session({
   saveUninitialized: true,
   cookie: { secure: false } // set true if using https
 }));
+
+app.use((req, res, next) => {
+    res.locals.currUser = req.user;  
+    next();
+});
 
 
 app.get("/user" ,(req,res) =>{
@@ -113,84 +120,33 @@ app.get("/logout", (req, res) => {
   res.redirect("/user");
 });
 
-// Health check
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true, time: new Date().toISOString() });
-});
 
-// Symptom analysis API
-app.post("/api/symptom-analyze", (req, res) => {
+
+app.get("/ayushLibrary", async (req, res) => {
   try {
-    const { message, age, gender, durationDays } = req.body || {};
-    const text = (message || "").toLowerCase();
-
-    const findings = [];
-    const careSteps = [];
-    const urgencyFlags = [];
-
-    const has = (kw) => text.includes(kw);
-
-    // Simple rules (non-diagnostic, informational only)
-    if (has("fever") || has("temperature") || has("pyrexia")) {
-      findings.push("Fever");
-      careSteps.push("Hydrate well (oral rehydration, soups)");
-      careSteps.push("Paracetamol 500 mg as needed for fever (if not allergic)");
-      if (durationDays >= 3) urgencyFlags.push("Fever >3 days — consult a clinician");
-    }
-
-    if (has("cough")) {
-      findings.push("Cough");
-      careSteps.push("Warm fluids, honey-ginger tea, steam inhalation");
-      if (has("breath") || has("shortness")) {
-        urgencyFlags.push("Shortness of breath — seek urgent care");
-      }
-    }
-
-    if (has("cold") || has("runny nose") || has("sneezing")) {
-      findings.push("Upper respiratory symptoms");
-      careSteps.push("Rest, nasal saline irrigation, avoid cold beverages");
-    }
-
-    if (has("headache")) {
-      findings.push("Headache");
-      careSteps.push("Hydration, adequate sleep, limit screen time");
-      if (has("stiff neck") || has("confusion") || has("vomit")) {
-        urgencyFlags.push("Severe headache with red flags — urgent evaluation");
-      }
-    }
-
-    if (has("diarrhea") || has("loose motion")) {
-      findings.push("Diarrhea");
-      careSteps.push("ORS after each loose stool, light diet (rice/banana)");
-      if (durationDays >= 2) urgencyFlags.push("Persistent diarrhea — consider stool test/consultation");
-    }
-
-    if (has("chest pain")) {
-      findings.push("Chest pain");
-      urgencyFlags.push("Chest pain can be serious — seek immediate medical care");
-    }
-
-    if (has("rash")) {
-      findings.push("Skin rash");
-      careSteps.push("Keep area clean and dry; avoid new cosmetics/detergents");
-    }
-
-    if (findings.length === 0) {
-      careSteps.push("Please describe symptoms (e.g., fever, cough, duration, meds tried)");
-    }
-
-    const response = {
-      summary: findings.length ? `Possible issues noted: ${findings.join(", ")}` : "Thanks. I need a bit more detail to guide self-care.",
-      care: careSteps,
-      caution: urgencyFlags,
-      disclaimer: "This is not a diagnosis. For emergencies or worrying symptoms, contact a qualified doctor immediately.",
-    };
-
-    return res.json(response);
-  } catch (e) {
-    return res.status(500).json({ error: "Unable to analyze right now" });
+    const ayushData = await AyushData.find({});
+    res.render("./ayushlib/ayushLib.ejs", { sampledata: ayushData, user: req.session.user });
+  } catch (err) {
+    console.log(err);
+    res.send("Error loading ayush library");
   }
 });
+
+
+app.get("/ayushLibrary/add", (req, res) => {
+  res.render("./ayushlib/addAyush.ejs", {user: req.session.user});
+});
+
+// Add new Ayush Data - POST route
+app.post("/ayushLibrary", async (req, res) => {
+    
+    
+    const newAyushData = new AyushData(req.body.remedi);
+    
+    await newAyushData.save();
+    res.redirect("/ayushLibrary");
+  }
+);
 
 app.listen(3000, () => {
     console.log("server is listening to port 3000")
