@@ -1,52 +1,105 @@
 <% layout("./layouts/boilermain" , {user: user}) -%>
 
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="mb-0">Ayush Library</h2>
-        <a href="/ayushLibrary/add" class="btn btn-primary">
-            <i class="fas fa-plus me-2"></i>Add New Remedy
-        </a>
+<div class="container mt-4 mb-5">
+    <!-- Header Section -->
+    <div class="ayush-library-header mb-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div>
+                <h2 class="mb-2">
+                    <i class="fas fa-leaf me-2" style="color: #28a745;"></i>Ayush Library
+                </h2>
+                <p class="text-muted mb-0">Explore authentic Ayurvedic remedies and treatments</p>
+            </div>
+            <a href="/ayushLibrary/add" class="btn btn-ayurveda mt-3 mt-md-0">
+                <i class="fas fa-plus me-2"></i>Add New Remedy
+            </a>
+        </div>
+        <div class="ayush-certification mt-4">
+            <div class="certification-badge">
+                <i class="fas fa-certificate"></i>
+                <div class="certification-text">
+                    <strong>AYUSH Certified</strong>
+                    <p>All remedies are verified and certified by AYUSH approved practitioners</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="row">
+    <!-- Remedies Grid -->
+    <div class="row g-4 align-items-start">
         <% sampledata.forEach(item => { %>
-            <div class="col-md-4 mb-4">
-                <div class="card shadow-sm">
-
-                    <img src="<%= item.image %>" class="card-img-top" alt="<%= item.title %>">
-
-                    <div class="card-body">
-                        <h4 class="card-title"><%= item.title %></h4>
-                        <p class="text-success"><%= item.category %></p>
-                        <p><%= item.description %></p>
-
-                        <h6>Benefits:</h6>
-                        <ul>
-                            <% item.benefits.forEach(benefit => { %>
-                                <li><%= benefit %></li>
-                            <% }) %>
-                        </ul>
-
-                        <h6>Ingredients:</h6>
-                        <ul>
-                            <% item.ingredients.forEach(ing => { %>
-                                <li><%= ing %></li>
-                            <% }) %>
-                        </ul>
-
-                        <h6>Preparation:</h6>
-                        <p><%= item.preparation %></p>
-
-                        <h6>Usage:</h6>
-                        <p><%= item.usage %></p>
-
-                        <h6>Precautions:</h6>
-                        <p><%= item.precautions %></p>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="ayurveda-remedy-card">
+                    <div class="remedy-image-wrapper">
+                        <img src="<%= item.image %>" class="remedy-image" alt="<%= item.title %>">
+                        <div class="category-badge">
+                            <i class="fas fa-tag me-1"></i><%= item.category %>
+                        </div>
                     </div>
 
+                    <div class="remedy-content">
+                        <h4 class="remedy-title">
+                            <i class="fas fa-seedling me-2" style="color: #28a745;"></i><%= item.title %>
+                        </h4>
+                        <p class="remedy-description"><%= item.description %></p>
+
+                        <div class="remedy-section">
+                            <h6 class="section-label">
+                                <i class="fas fa-heart me-2" style="color: #28a745;"></i>Benefits:
+                            </h6>
+                            <ul class="remedy-list">
+                                <% item.benefits.forEach(benefit => { %>
+                                    <li><i class="fas fa-check-circle me-2" style="color: #28a745; font-size: 0.8rem;"></i><%= benefit %></li>
+                                <% }) %>
+                            </ul>
+                        </div>
+
+                        <div class="remedy-section">
+                            <h6 class="section-label">
+                                <i class="fas fa-flask me-2" style="color: #28a745;"></i>Ingredients:
+                            </h6>
+                            <div class="ingredients-tags">
+                                <% item.ingredients.forEach(ing => { %>
+                                    <span class="ingredient-tag"><%= ing %></span>
+                                <% }) %>
+                            </div>
+                        </div>
+
+                        <div class="remedy-section">
+                            <h6 class="section-label">
+                                <i class="fas fa-mortar-pestle me-2" style="color: #28a745;"></i>Preparation:
+                            </h6>
+                            <p class="remedy-text"><%= item.preparation %></p>
+                        </div>
+
+                        <div class="remedy-section">
+                            <h6 class="section-label">
+                                <i class="fas fa-prescription-bottle-alt me-2" style="color: #28a745;"></i>Usage:
+                            </h6>
+                            <p class="remedy-text"><%= item.usage %></p>
+                        </div>
+
+                        <div class="remedy-section">
+                            <h6 class="section-label warning">
+                                <i class="fas fa-exclamation-triangle me-2" style="color: #ffc107;"></i>Precautions:
+                            </h6>
+                            <p class="remedy-text warning-text"><%= item.precautions %></p>
+                        </div>
+                    </div>
                 </div>
             </div>
         <% }) %>
     </div>
+
+    <% if (sampledata.length === 0) { %>
+        <div class="empty-state text-center py-5">
+            <i class="fas fa-leaf" style="font-size: 4rem; color: #28a745; opacity: 0.3;"></i>
+            <h4 class="mt-3 text-muted">No remedies found</h4>
+            <p class="text-muted">Start by adding your first Ayurvedic remedy</p>
+            <a href="/ayushLibrary/add" class="btn btn-ayurveda mt-3">
+                <i class="fas fa-plus me-2"></i>Add New Remedy
+            </a>
+        </div>
+    <% } %>
 </div>
 

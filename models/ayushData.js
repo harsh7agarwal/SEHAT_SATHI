@@ -44,3 +44,5 @@ const ayushDataSchema = new mongoose.Schema({
 const AyushData = mongoose.model("AyushData", ayushDataSchema);
 module.exports = AyushData;
 
+
+
