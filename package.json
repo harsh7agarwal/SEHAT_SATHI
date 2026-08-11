@@ -1,24 +1,40 @@
 {
-  "name": "sehatsathi",
+  "name": "sehat-sathi",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Sehat Sathi telemedicine platform — admin, doctor, and patient portals with shared core",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "admin-portal/backend",
+    "admin-portal/frontend",
+    "doctor-portal/backend",
+    "doctor-portal/frontend",
+    "patient-portal/backend",
+    "patient-portal/frontend"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "init-db": "node init/initDB.js"
+    "install:all": "npm install",
+    "dev:admin": "npm run dev --workspace=@sehat-sathi/admin-backend",
+    "dev:doctor": "npm run dev --workspace=@sehat-sathi/doctor-backend",
+    "dev:patient": "npm run dev --workspace=@sehat-sathi/patient-backend",
+    "dev:admin-ui": "npm run dev --workspace=@sehat-sathi/admin-frontend",
+    "dev:doctor-ui": "npm run dev --workspace=@sehat-sathi/doctor-frontend",
+    "dev:patient-ui": "npm run dev --workspace=@sehat-sathi/patient-frontend",
+    "init-db": "node init/initDB.js",
+    "seed-admin": "node init/seedAdmin.js",
+    "dev:all": "concurrently -n admin,doctor,patient,admin-ui,doctor-ui,patient-ui -c blue,green,magenta,cyan,yellow,white \"npm run dev:admin\" \"npm run dev:doctor\" \"npm run dev:patient\" \"npm run dev:admin-ui\" \"npm run dev:doctor-ui\" \"npm run dev:patient-ui\""
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "telemedicine",
+    "healthcare"
+  ],
   "license": "ISC",
-  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
   "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "body-parser": "^2.2.0",
-    "ejs": "^3.1.10",
     "ejs-mate": "^4.0.0",
-    "express": "^5.1.0",
-    "express-session": "^1.18.2",
-    "method-override": "^3.0.0",
-    "mongoose": "^8.18.0"
+    "express-session": "^1.19.0",
+    "method-override": "^3.0.0"
   }
 }

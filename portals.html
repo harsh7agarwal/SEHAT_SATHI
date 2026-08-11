@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sehat Sathi — Portals</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f5f0ff);
+        color: #1a1a2e;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+      .wrap { max-width: 720px; width: 100%; }
+      h1 { margin: 0 0 0.5rem; }
+      p { color: #555; }
+      .grid {
+        display: grid;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      a {
+        display: block;
+        background: #fff;
+        padding: 1.25rem 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 8px 24px rgba(30, 41, 99, 0.08);
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      a:hover {
+        transform: translateY(-2px);
+        border-color: #7048e8;
+      }
+      strong { display: block; margin-bottom: 0.25rem; font-size: 1.1rem; }
+      .steps {
+        margin-top: 2rem;
+        background: #fff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 24px rgba(30, 41, 99, 0.08);
+      }
+      ol { margin: 0.75rem 0 0; padding-left: 1.25rem; line-height: 1.7; }
+      code { background: #f1f3f5; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Sehat Sathi</h1>
+      <p>Telemedicine platform — open a portal to test the full flow.</p>
+
+      <div class="grid">
+        <a href="http://localhost:5174" target="_blank">
+          <strong>Admin Portal</strong>
+          Approve doctors, view stats · admin@sehatsathi.com / admin123456
+        </a>
+        <a href="http://localhost:5175" target="_blank">
+          <strong>Doctor Portal</strong>
+          Register, manage appointments, add home remedies
+        </a>
+        <a href="http://localhost:5173" target="_blank">
+          <strong>Patient Portal</strong>
+          Book doctors, AI chatbot, live doctor chat
+        </a>
+      </div>
+
+      <div class="steps">
+        <strong>Test flow</strong>
+        <ol>
+          <li>Run <code>npm run dev:all</code> from project root</li>
+          <li>Doctor registers at Doctor Portal → status pending</li>
+          <li>Admin logs in → approves the doctor</li>
+          <li>Doctor logs in → can accept appointments</li>
+          <li>Patient registers → books an approved doctor</li>
+          <li>Doctor accepts → patient can use Doctor Chat tab</li>
+        </ol>
+      </div>
+    </div>
+  </body>
+</html>

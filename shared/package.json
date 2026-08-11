@@ -1,0 +1,19 @@
+{
+  "name": "@sehat-sathi/shared",
+  "version": "1.0.0",
+  "description": "Shared models, middleware, and services for Sehat Sathi portals",
+  "main": "index.js",
+  "type": "commonjs",
+  "exports": {
+    ".": "./index.js",
+    "./models": "./models/index.js",
+    "./middleware": "./middleware/index.js",
+    "./services": "./services/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.18.0",
+    "openai": "^4.77.0"
+  }
+}
